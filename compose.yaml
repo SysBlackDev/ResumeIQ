@@ -1,0 +1,22 @@
+services:
+    frontend:
+        build:
+            context: ./frontend
+            dockerfile: Dockerfile 
+        container_name: cvapp-dashboard
+        environment:
+          NODE_ENV: production
+          PORT: "3000"
+        ports:
+          - "3000:3000"
+        restart: unless-stopped 
+    backend:
+        build:
+            context: ./backend
+            dockerfile: Dockerfile
+        container_name: cvapp-backend
+        ports:
+          - "8080:8080"
+        restart: unless-stopped
+        environment:
+          - OLLAMA_BASE_URL="http://host.docker.internal:11434/v1/"
